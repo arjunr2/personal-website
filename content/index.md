@@ -24,9 +24,9 @@ mosaic:
 #   - { id: resume, title: Resume (Single-Page), file: /assets/resources/CV_SinglePager_2026.pdf }
 ---
 
-# Constantly Seeking the Next Big Hill
-Virtualizing computing stacks down to bare-metal <br/>
+# Always Scouting the Next Big Hill
+Virtualizing software anywhere and everywhere <br/>
 
 Making heterogeneous systems trivial to program <br/>
 
-Climbing absurd gradients on two wheels
+Climbing absurd gradients on a bicycle
