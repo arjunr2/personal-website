@@ -5,7 +5,7 @@
 <div class="page">
   {{ m.hero(page) }}
 
-  {{ m.label(page.industry_heading, "briefcase", roles | length) }}
+  {{ m.label(page.industry_heading, "briefcase") }}
   <div class="board">
   {% for j in roles %}
     {% set size = j.size or [4, 3] %}
@@ -43,7 +43,7 @@
       {% endfor %}
     </section>
     <section class="group group-certs" id="certificates">
-      {{ m.label(page.certificates_heading, "certificate", page.certificates | length) }}
+      {{ m.label(page.certificates_heading, "certificate") }}
       <div class="tile certs">
         <ul>
         {% for c in page.certificates %}

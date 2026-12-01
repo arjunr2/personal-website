@@ -9,8 +9,8 @@
 {% if l.url %}</a>{% else %}</span>{% endif %}
 {% endmacro %}
 
-{% macro label(text, icon_name=none, count=none) %}
-<h2 class="label">{% if icon_name %}{{ icon(icon_name) }}{% endif %}<span>{{ text }}</span>{% if count %}<span class="count">{{ count }}</span>{% endif %}</h2>
+{% macro label(text, icon_name=none) %}
+<h2 class="label">{% if icon_name %}{{ icon(icon_name) }}{% endif %}<span>{{ text }}</span></h2>
 {% endmacro %}
 
 {# The coloured title tile at the top of every page except home. #}

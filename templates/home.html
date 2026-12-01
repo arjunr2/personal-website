@@ -4,10 +4,10 @@
 {% set kinds_cfg = site.news_kinds or {} %}
 
 {# A tile linking to a page, with a picture of what is there. #}
-{% macro preview(slug, count) %}
+{% macro preview(slug) %}
 {% set p = pages["/" ~ slug ~ "/"] %}
 <a class="tile link-tile pv pv-{{ slug }}" href="{{ p.url }}" data-accent="{{ p.accent | default('home') }}" data-preview>
-  <span class="tile-head"><span class="tile-title">{{ p.title }}</span>{% if count %}<span class="count">{{ count }}</span>{% endif %}{{ m.go() }}</span>
+  <span class="tile-head"><span class="tile-title">{{ p.title }}</span>{{ m.go() }}</span>
   {{ caller() }}
 </a>
 {% endmacro %}
@@ -44,7 +44,7 @@
   <style>{% for k, c in kinds_cfg.items() if c.color %}[data-kind="{{ k }}"]{--k:var(--{{ c.color }});--k-ink:var(--{{ c.color }}-ink)}{% endfor %}</style>
   <section class="tile t-news collapsed" aria-labelledby="news-h">
     <header class="news-head">
-      <h2 class="news-title" id="news-h">{{ page.news_heading }}<span class="count">{{ news | length }}</span></h2>
+      <h2 class="news-title" id="news-h">{{ page.news_heading }}</h2>
       <div class="filters" role="group" aria-labelledby="news-h" data-js>
         <button type="button" class="filter" data-filter="" aria-pressed="true">All<span class="n">{{ news | length }}</span></button>
         {% for k in kinds %}
@@ -73,17 +73,17 @@
   {% set figs = pubs | selectattr("figure", "defined") | list %}
   {% set ns = namespace(fig=figs[0].figure) %}
   {% for x in figs | reverse if x.figure | ratio > 3 %}{% set ns.fig = x.figure %}{% endfor %}
-  {% call preview("publications", pubs | length) %}<span class="pv-body plate pv-figure">{{ img(ns.fig, decorative=true) }}</span>{% endcall %}
+  {% call preview("publications") %}<span class="pv-body plate pv-figure">{{ img(ns.fig, decorative=true) }}</span>{% endcall %}
   {% endif %}
 
   {% if "/career/" in pages %}
   {% set roles = pages["/career/"].entries %}
-  {% call preview("career", roles | length) %}<span class="pv-body logos">{% for j in roles[:5] %}<span class="plate">{{ img(j.logo, decorative=true) }}</span>{% endfor %}</span>{% endcall %}
+  {% call preview("career") %}<span class="pv-body logos">{% for j in roles[:5] %}<span class="plate">{{ img(j.logo, decorative=true) }}</span>{% endfor %}</span>{% endcall %}
   {% endif %}
 
   {% if "/projects/" in pages %}
   {% set projects = pages["/projects/"].entries %}
-  {% call preview("projects", projects | length) %}<span class="pv-body mosaic">
+  {% call preview("projects") %}<span class="pv-body mosaic">
     {% for id in page.mosaic %}{% for x in projects if x.id == id %}<span{% if x.zoom %} style="--zoom:{{ x.zoom }}"{% endif %}>{{ img(x.image, decorative=true) }}</span>{% endfor %}{% endfor %}
   </span>{% endcall %}
   {% endif %}
@@ -91,7 +91,7 @@
   {% if "/gallery/" in pages %}
   {% set tiles = pages["/gallery/"].entries %}
   {% set cover = tiles | selectattr("image") | first %}
-  {% call preview("gallery", tiles | length) %}<span class="pv-body cube">{% if cover %}<span class="plate">{{ img(cover.image, decorative=true) }}</span>{% endif %}</span>{% endcall %}
+  {% call preview("gallery") %}<span class="pv-body cube">{% if cover %}<span class="plate">{{ img(cover.image, decorative=true) }}</span>{% endif %}</span>{% endcall %}
   {% endif %}
 
   </div>

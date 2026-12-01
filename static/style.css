@@ -210,11 +210,6 @@ main { max-width: var(--shell); margin: var(--gap) auto 0; }
 
 .tile-head { display: flex; align-items: center; gap: 10px; min-height: 36px; }
 .tile-title { font-size: var(--fs-18); font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; }
-.count {
-  padding: 2px 9px; border-radius: var(--r-pill);
-  background: var(--accent-soft); color: var(--accent-ink);
-  font-size: var(--fs-13); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.5;
-}
 .go {
   display: grid; place-items: center; flex: none; margin-left: auto;
   width: 36px; height: 36px; border-radius: 50%;
@@ -727,7 +722,6 @@ html.js .t-news.collapsed .tl-text { line-height: 1.55; }
   .previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .previews .tile { grid-column: span 1; }
   .pv { min-height: 200px; padding: 16px; }
-  .pv:not(.pv-publications) .count { display: none; }
   .pv .tile-title { font-size: var(--fs-15); }
   .mosaic { min-height: 110px; }
   .chip { height: 42px; }
